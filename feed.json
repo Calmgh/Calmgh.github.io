@@ -1,0 +1,62 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "House of Calmgh06",
+  "home_page_url": "https://calmgh.github.io/",
+  "feed_url": "https://calmgh.github.io/feed.json",
+  "description": "Calmgh06's Threat Research",
+  "items": [
+    {
+      "id": "https://calmgh.github.io/blog/esk-quickstart/",
+      "url": "https://calmgh.github.io/blog/esk-quickstart/",
+      "title": "ESK, or the week I stopped installing forensics software",
+      "summary": "Two hundred hours of competition forensics turned into 79 Python modules, and the fifteen mistakes that shaped them.",
+      "content_text": "Every forensics competition begins the same way for me, and it is never the interesting part. The night before, I am installing somebody else's toolkit. It is tens of gigabytes. The installer trips antivirus halfway through. It wants administrator rights. There is a licence form, and a registration server that is down at 2 a.m. Then the environment check fails because the driver wants a kernel version that is not the one on the analysis laptop, and nobody knows why, and the clock keeps moving. By the time the tool actually opens an image, several hours are gone and I have not looked at a single file. This year I skipped all of it and wrote my own. The result is ESK: 79 modules, roughly 63,000 lines, plus 36 more modules that I added during the competition itself when a sample needed something the core library did not have. What it actually got me 128 out of 128 on the individual round, 285 out of 291 on the team round. I want to be careful with that number, because it proves less than it looks. Six tasks were left unsolved, and all six needed long-chain reasoning across multiple images. We had no online model that day, only a locally LoRA-tuned qwen, and its context window and reasoning depth were not enough to hold three images in mind at once. That is a model limitation, not a library limitation, but it means the score reflects the tooling only partly. The honest version: a decent toolkit plus a model that can reason across evidence. I had one of the two that day. Installing the one dependency There is exactly one required package, libewf-python, and only for .E01. Everything else is optional and loaded lazily. libewf-python is also the one that fails most often, so the README lists three fallbacks in order: the prebuilt wheel, then conda, then a source build against libewf-dev. If all three fail, you can still work. Raw images (.dd, .raw, .img, .bin) never touch pyewf at all, and a surprising number of competition images arrive as raw. The self-check tells you wh",
+      "date_published": "2026-12-01T00:00:00.000Z",
+      "tags": [
+        "forensics",
+        "python",
+        "esk"
+      ]
+    },
+    {
+      "id": "https://calmgh.github.io/blog/pdb-symbol-extract/",
+      "url": "https://calmgh.github.io/blog/pdb-symbol-extract/",
+      "title": "Reading a PDB by hand, because IDA would not open",
+      "summary": "A 517 MB symbol table, a clean analysis box with no reverse engineering tools, and twenty-one record layouts nobody documented.",
+      "content_text": "The problem is always the same and it is never the interesting part. I have a binary and its PDB. I do not have IDA on this machine, or IDA is already choking on a five hundred megabyte database, or I want to export symbols across fifty builds in a row and a GUI is not going to help me do that. Symbol tooling is built for the case where you have a full reverse engineering environment. IDA needs a licence. cvdump needs a Visual Studio install. On a clean analysis box you have neither, and the tools that would solve the problem in ten minutes are the ones you cannot install. The MSF container and the CodeView records are not that complicated. This repository is what happened when I parsed them from the format specification upward, including the record layouts that are documented nowhere and only become visible when your offsets start drifting. Prove the files belong together first The first step is not exporting symbols. It is confirming the PDB and the executable came out of the same link, because everything downstream depends on it and the check takes two seconds. It compares two values: the GUID and the age. The GUID alone is not enough, and this is the detail almost everyone skips. An incremental rebuild keeps the GUID and bumps the age. So you get a PDB whose GUID matches the executable, whose symbol names are all correct, and whose RVAs are shifted by a different amount for every single function. Everything parses cleanly. Every symbol points at the wrong place. The failure is quiet. You import the symbol file into a disassembler, you see function names on functions, and you spend an afternoon wondering why the code does not match its name. Look at the container before trusting it Prints the block layout, the stream directory, and the DBI header. If the file is malformed, you learn it here rather than three steps later when a downstream parser throws an exception that tells you nothing. Exporting symbols On a 517 MB PDB this walks 134,571 public symbols in about",
+      "date_published": "2026-11-30T00:00:00.000Z",
+      "tags": [
+        "reverse-engineering",
+        "pdb",
+        "python"
+      ]
+    },
+    {
+      "id": "https://calmgh.github.io/blog/exkit-mt4-forensics/",
+      "url": "https://calmgh.github.io/blog/exkit-mt4-forensics/",
+      "title": "What an .ex4 file can tell you, and what it never will",
+      "summary": "1,098 MetaTrader samples, a documented header layout, and four dead ends on the road to source recovery.",
+      "content_text": "The question arrives in the same shape every time. Someone has an .ex4 or .ex5, usually because it is attached to a complaint, and they want to know two things: what is this file, and what does it do. The first question has a precise answer and I can give it in seconds. The second question is where the conversation gets difficult, because the honest answer is that you can learn a great deal about the file and you cannot get its source code back. Not with more time, not with a better tool. The format does not allow it. This repository exists to make that distinction usable. It gives you everything the file will surrender, and it documents the boundary in a way you can show to someone who is asking for more. The part that works The header layout was validated against 1,098 real samples: 116 .ex4 and 982 .ex5, with no misidentification. Several offsets are fixed and reliable. u32@0xA0 is the compile timestamp, and it matches the file's modification time to within a second in 18 out of 18 cases. The description string sits at 0xA8. The website link is at 0x1A8. The program version is at 0x2A8. Total header length is 0x2D8. There is also a batch nonce at 0x78..0x80 on ex4 files. Artefacts compiled inside the same tick share the value and artefacts across ticks differ, and a tick is roughly 15.6 milliseconds. That is not a documented field and nobody designed it for forensics. It is an artefact of the build process, and for batch triage it is genuinely useful: it groups files that came out of the same compile session. That nonce is a good illustration of what this kind of work actually looks like. You find it by noticing that two files you expected to be unrelated share eighty bits that look random, then checking whether the pattern holds across a larger set, then working out what the shared value represents. It takes a while and there is no elegant theory behind it. The aggregate report The aggregate layer computes container structure and entropy, extracts strings, pulls",
+      "date_published": "2026-11-29T00:00:00.000Z",
+      "tags": [
+        "forensics",
+        "metatrader",
+        "reverse-engineering"
+      ]
+    },
+    {
+      "id": "https://calmgh.github.io/blog/il2cpp-rpc-surface/",
+      "url": "https://calmgh.github.io/blog/il2cpp-rpc-surface/",
+      "title": "900,000 functions, five minutes, and no IDA",
+      "summary": "Recovering an IL2CPP client's RPC surface from its PDB, and the triage discipline that decides which of 471 wrappers is worth testing.",
+      "content_text": "The module is 179 megabytes. It contains roughly nine hundred thousand functions. It is an IL2CPP build, which means the C# the game was written in has been transpiled to C++ and then compiled like any other native code. I open IDA. The database builds for several minutes. Once it is open, I ask the MCP bridge to enumerate functions so I can filter by name, and the interface freezes, because the query runs on IDA's main thread and it is walking nine hundred thousand entries. IDA is the right tool for reading one function carefully. It is the wrong tool for the question I actually have, which is: among five hundred client wrappers that send remote procedure calls, which ones are worth a second look. That question does not need a disassembler. It needs an index. What the PDB already knows The PDB that ships with GameAssembly.dll contains names, relative virtual addresses, and sizes. That is most of what triage needs, and it is available without opening anything interactive. The registration constructors are ordinary linear code. There is nothing obfuscated about them. A forty-line disassembly loop can read them. So the whole approach is: read the PDB, decode the constructors, produce a candidate list, and only then open IDA for the handful of functions that survive. On a production build the output looks like this. Five minutes, start to finish, on a module that takes IDA several minutes just to open. Reading the key set out of generated code The interesting part is how the methodId keys are recovered without a running process. The generated registration code looks like this, one entry at a time. Every valid methodId appears as an immediate in the edx register, two instructions before a call. Collect those immediates across every RpcInfocctor initialiser and you have the complete key set of every registration table in the build. The handler pointer is not there. It is resolved at runtime, which is exactly why the fourth tool exists: the wrapper functions embed their o",
+      "date_published": "2026-11-27T00:00:00.000Z",
+      "tags": [
+        "reverse-engineering",
+        "il2cpp",
+        "rpc",
+        "pdb"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>House of Calmgh06</title>
+    <link>https://calmgh.github.io/</link>
+    <atom:link href="https://calmgh.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Calmgh06&apos;s Threat Research</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 01 Dec 2026 09:26:01 GMT</lastBuildDate>
+    <item>
+      <title>ESK, or the week I stopped installing forensics software</title>
+      <link>https://calmgh.github.io/blog/esk-quickstart/</link>
+      <guid isPermaLink="true">https://calmgh.github.io/blog/esk-quickstart/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Two hundred hours of competition forensics turned into 79 Python modules, and the fifteen mistakes that shaped them.</description>
+      <category>forensics</category>
+      <category>python</category>
+      <category>esk</category>
+    </item>
+    <item>
+      <title>Reading a PDB by hand, because IDA would not open</title>
+      <link>https://calmgh.github.io/blog/pdb-symbol-extract/</link>
+      <guid isPermaLink="true">https://calmgh.github.io/blog/pdb-symbol-extract/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A 517 MB symbol table, a clean analysis box with no reverse engineering tools, and twenty-one record layouts nobody documented.</description>
+      <category>reverse-engineering</category>
+      <category>pdb</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>What an .ex4 file can tell you, and what it never will</title>
+      <link>https://calmgh.github.io/blog/exkit-mt4-forensics/</link>
+      <guid isPermaLink="true">https://calmgh.github.io/blog/exkit-mt4-forensics/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>1,098 MetaTrader samples, a documented header layout, and four dead ends on the road to source recovery.</description>
+      <category>forensics</category>
+      <category>metatrader</category>
+      <category>reverse-engineering</category>
+    </item>
+    <item>
+      <title>900,000 functions, five minutes, and no IDA</title>
+      <link>https://calmgh.github.io/blog/il2cpp-rpc-surface/</link>
+      <guid isPermaLink="true">https://calmgh.github.io/blog/il2cpp-rpc-surface/</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Recovering an IL2CPP client&apos;s RPC surface from its PDB, and the triage discipline that decides which of 471 wrappers is worth testing.</description>
+      <category>reverse-engineering</category>
+      <category>il2cpp</category>
+      <category>rpc</category>
+      <category>pdb</category>
+    </item>
+  </channel>
+</rss>

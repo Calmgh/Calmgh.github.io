@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>House of Calmgh06</title>
+  <link href="https://calmgh.github.io/"/>
+  <link rel="self" href="https://calmgh.github.io/atom.xml"/>
+  <subtitle>Calmgh06&apos;s Threat Research</subtitle>
+  <updated>2026-12-01T09:26:01.249Z</updated>
+  <id>https://calmgh.github.io/</id>
+  <entry>
+    <title>ESK, or the week I stopped installing forensics software</title>
+    <link href="https://calmgh.github.io/blog/esk-quickstart/"/>
+    <id>https://calmgh.github.io/blog/esk-quickstart/</id>
+    <updated>2026-12-01T00:00:00.000Z</updated>
+    <summary>Two hundred hours of competition forensics turned into 79 Python modules, and the fifteen mistakes that shaped them.</summary>
+  </entry>
+  <entry>
+    <title>Reading a PDB by hand, because IDA would not open</title>
+    <link href="https://calmgh.github.io/blog/pdb-symbol-extract/"/>
+    <id>https://calmgh.github.io/blog/pdb-symbol-extract/</id>
+    <updated>2026-11-30T00:00:00.000Z</updated>
+    <summary>A 517 MB symbol table, a clean analysis box with no reverse engineering tools, and twenty-one record layouts nobody documented.</summary>
+  </entry>
+  <entry>
+    <title>What an .ex4 file can tell you, and what it never will</title>
+    <link href="https://calmgh.github.io/blog/exkit-mt4-forensics/"/>
+    <id>https://calmgh.github.io/blog/exkit-mt4-forensics/</id>
+    <updated>2026-11-29T00:00:00.000Z</updated>
+    <summary>1,098 MetaTrader samples, a documented header layout, and four dead ends on the road to source recovery.</summary>
+  </entry>
+  <entry>
+    <title>900,000 functions, five minutes, and no IDA</title>
+    <link href="https://calmgh.github.io/blog/il2cpp-rpc-surface/"/>
+    <id>https://calmgh.github.io/blog/il2cpp-rpc-surface/</id>
+    <updated>2026-11-27T00:00:00.000Z</updated>
+    <summary>Recovering an IL2CPP client&apos;s RPC surface from its PDB, and the triage discipline that decides which of 471 wrappers is worth testing.</summary>
+  </entry>
+</feed>

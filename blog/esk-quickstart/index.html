@@ -1,0 +1,445 @@
+<html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" href="../../_next/static/media/0c49d2dee85f0eaf-s.p.ttf" as="font" type="font/ttf"><link rel="preload" href="../../_next/static/media/66f30814ff6d7cdf.p.woff2" as="font" type="font/woff2"><link rel="preload" href="../../_next/static/media/e11418ac562b8ac1-s.p.woff2" as="font" type="font/woff2"><link rel="preload" href="../../_next/static/media/eb9f8effe63bc370-s.p.woff2" as="font" type="font/woff2"><link rel="stylesheet" href="../../_next/static/css/bc2b7fedd1f5e390.css" data-precedence="next"><title>House of Calmgh06</title><meta name="description" content="Calmgh06's Threat Research"><link rel="alternate" type="application/rss+xml" href="../../feed.xml"><link rel="alternate" type="application/atom+xml" href="../../atom.xml"><link rel="alternate" type="application/json" href="../../feed.json"><link rel="icon" href="../../favicon.ico" sizes="32x32"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><meta name="next-size-adjust">
+<style id="clone-dehydrate-fix">
+  /* ===== 元素入场：把 framer-motion 的 initial 态用 CSS 动画重放 ===== */
+  [style*="opacity:0"]:not(#transition-text),
+  [style*="opacity: 0"]:not(#transition-text){
+    animation: cg-reveal .8s cubic-bezier(.22,1,.36,1) .1s forwards !important;
+  }
+  @keyframes cg-reveal{
+    from{ opacity:0; filter:blur(6px); transform:translateY(6px); }
+    to  { opacity:1; filter:blur(0);   transform:translateY(0); }
+  }
+  /* 只有 blur / transform 没有 opacity:0 的，直接放开 */
+  [style*="filter:blur"]:not([style*="opacity:0"]):not([style*="opacity: 0"]),
+  [style*="filter: blur"]:not([style*="opacity:0"]):not([style*="opacity: 0"]),
+  [style*="transform:translate"]:not([style*="opacity:0"]):not([style*="opacity: 0"]):not(#transition-element),
+  [style*="transform: translate"]:not([style*="opacity:0"]):not([style*="opacity: 0"]):not(#transition-element){
+    filter:none !important;
+    transform:none !important;
+  }
+  .invisible{visibility:visible !important;}
+
+  /* ===== 文章卡片错峰入场 ===== */
+  main a[href*="/blog/"]{
+    animation: cg-card-in .6s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+  }
+  @keyframes cg-card-in{
+    from{ opacity:0; filter:blur(4px); transform:translateY(14px); }
+    to  { opacity:1; filter:blur(0);   transform:translateY(0); }
+  }
+
+  /* 注意：不要动 <main> 的 overflow / height / flex，
+     原站就是靠 main 作内部滚动容器（overflow:hidden auto + flex:1 1 0%），
+     改了会破坏整页布局与原站一致性。 */
+
+  /* ===== 首屏过渡：纯 CSS 重放原站的黑场滑出 ===== */
+  #transition-element{
+    display:flex !important;
+    pointer-events:none;
+    animation: cg-intro-slide 1.23s cubic-bezier(.76,0,.24,1) .08s both !important;
+  }
+  @keyframes cg-intro-slide{
+    0%   { transform: translate(0,0); border-top-left-radius:0; border-bottom-left-radius:0; }
+    62%  { transform: translate(0,0); border-top-left-radius:0; border-bottom-left-radius:0; }
+    100% { transform: translate(100%,0); border-top-left-radius:12px; border-bottom-left-radius:12px; }
+  }
+  #transition-text{
+    animation: cg-intro-text 1.23s linear .08s both !important;
+  }
+  @keyframes cg-intro-text{
+    0%   { opacity:1; }
+    56%  { opacity:1; }   /* ≈0.77s 之前保持清晰 */
+    76%  { opacity:0; }   /* ≈1.0s 淡出完成 */
+    100% { opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #transition-element{ animation:none !important; display:none !important; }
+    #transition-text{ animation:none !important; }
+    [style*="opacity:0"]:not(#transition-text){ animation:none !important; opacity:1 !important; }
+    main a[href*="/blog/"]{ animation:none !important; }
+  }
+
+  /* ===== 品牌时刻：解码结束后的对角线斩击 + 白闪 ===== */
+  #cg-slash{
+    position:fixed; inset:0; z-index:9000; pointer-events:none;
+    overflow:hidden; contain:strict;
+    --cg-ang:-45deg; --cg-len:200vmax;
+  }
+  /* 刀轨：从左下角原点沿对角线拉开 */
+  #cg-slash .cg-blade{
+    position:absolute; left:0; bottom:0;
+    width:var(--cg-len); height:2px;
+    transform-origin:0 50%;
+    transform: rotate(var(--cg-ang)) scaleX(0);
+    opacity:0;
+    background:linear-gradient(90deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,.15) 4%,
+      #ffffff 9%,
+      #ffffff 94%,
+      rgba(255,255,255,.25) 100%);
+    box-shadow:
+      0 0 4px #fff,
+      0 0 18px rgba(255,255,255,.9),
+      0 0 48px rgba(150,190,255,.65),
+      0 0 96px rgba(90,140,255,.35);
+    animation: cg-blade 300ms cubic-bezier(.08,.92,.16,1) 1268ms forwards;
+    will-change:transform,opacity;
+  }
+  /* 刀锋色散：青 / 品红各偏 2px，混出霓虹感 */
+  #cg-slash .cg-blade::before,
+  #cg-slash .cg-blade::after{
+    content:""; position:absolute; left:0; right:0; height:1px;
+    pointer-events:none;
+  }
+  #cg-slash .cg-blade::before{
+    top:-2px;
+    background:linear-gradient(90deg,transparent 2%,rgba(110,215,255,.95) 14%,rgba(110,215,255,.95) 90%,transparent 99%);
+    filter:blur(.4px); opacity:.7;
+  }
+  #cg-slash .cg-blade::after{
+    bottom:-2px;
+    background:linear-gradient(90deg,transparent 2%,rgba(255,110,215,.9) 14%,rgba(255,110,215,.9) 90%,transparent 99%);
+    filter:blur(.4px); opacity:.6;
+  }
+  #cg-slash .cg-blade.ghost{ height:1px; opacity:0; }
+  #cg-slash .cg-blade.ghost::before,
+  #cg-slash .cg-blade.ghost::after{ opacity:.28; }
+  #cg-slash .cg-blade.g1{
+    animation-delay:1300ms; animation-duration:320ms;
+    box-shadow:0 0 12px rgba(255,255,255,.55),0 0 40px rgba(140,180,255,.4);
+  }
+  #cg-slash .cg-blade.g2{
+    animation-delay:1338ms; animation-duration:340ms;
+    box-shadow:0 0 10px rgba(255,255,255,.35);
+  }
+  @keyframes cg-blade{
+    0%   { transform: rotate(var(--cg-ang)) scaleX(0);    opacity:0; }
+    6%   {                                                opacity:1; }
+    58%  { transform: rotate(var(--cg-ang)) scaleX(1);    opacity:1; }
+    72%  { transform: rotate(var(--cg-ang)) scaleX(1.02); opacity:.85; }
+    100% { transform: rotate(var(--cg-ang)) scaleX(1.03); opacity:0; }
+  }
+
+  /* 速度线：平行于刀轨的细碎流光，随机分布 */
+  #cg-slash .cg-speed{
+    position:absolute; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
+    transform-origin:0 50%;
+    transform: rotate(var(--cg-ang)) scaleX(0);
+    opacity:0;
+    animation: cg-speed 460ms cubic-bezier(.12,.9,.2,1) forwards;
+    will-change:transform,opacity;
+  }
+  @keyframes cg-speed{
+    0%   { opacity:0; transform: rotate(var(--cg-ang)) scaleX(0); }
+    14%  { opacity:1; }
+    62%  { opacity:1; }
+    100% { opacity:0; transform: rotate(var(--cg-ang)) scaleX(1); }
+  }
+
+  /* 右上角命中冲击 */
+  #cg-slash .cg-impact{
+    position:absolute; right:-10vmax; top:-10vmax;
+    width:34vmax; height:34vmax; border-radius:50%;
+    background:radial-gradient(circle,
+      rgba(255,255,255,1) 0%,
+      rgba(255,255,255,.62) 11%,
+      rgba(180,215,255,.24) 30%,
+      rgba(120,160,255,.08) 50%,
+      transparent 68%);
+    opacity:0;
+    transform: scale(.18);
+    animation: cg-impact 540ms cubic-bezier(.08,.92,.16,1) 1478ms forwards;
+    will-change:transform,opacity;
+  }
+  @keyframes cg-impact{
+    0%   { opacity:0; transform: scale(.18); }
+    14%  { opacity:1; }
+    100% { opacity:0; transform: scale(2.4); }
+  }
+
+  /* 全屏白闪 */
+  #cg-flash{
+    position:fixed; inset:0; z-index:9100;
+    background:#ffffff; opacity:0; pointer-events:none;
+    animation: cg-flash 460ms linear 1500ms forwards;
+    will-change:opacity;
+  }
+  @keyframes cg-flash{
+    0%   { opacity:0; }
+    12%  { opacity:.97; }
+    28%  { opacity:.78; }
+    56%  { opacity:.2; }
+    100% { opacity:0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #cg-slash{ display:none !important; }
+    #cg-flash{ animation:none !important; opacity:0 !important; }
+  }
+
+  /* ===== 被切开：沿刀线把画面分成两个三角错位 ===== */
+  #cg-cut{
+    position:fixed; inset:0; z-index:8000;
+    pointer-events:none; overflow:hidden;
+  }
+  #cg-cut .cg-seam{
+    position:absolute; left:0; bottom:0;
+    width:var(--cg-len2, 200vmax); height:1px;
+    transform-origin:0 50%;
+    transform: rotate(var(--cg-ang2, -45deg));
+    background:linear-gradient(90deg,transparent 3%,#fff 8%,#fff 92%,transparent 97%);
+    box-shadow:0 0 6px #fff, 0 0 24px rgba(150,190,255,.75);
+    animation: cg-seam 640ms cubic-bezier(.2,.9,.2,1) forwards;
+    will-change:opacity;
+  }
+  @keyframes cg-seam{
+    0%   { opacity:0; }
+    10%  { opacity:1; }
+    55%  { opacity:.9; }
+    100% { opacity:0; }
+  }
+
+  .cg-half-a, .cg-half-b{
+    will-change:transform;
+    backface-visibility:hidden;
+  }
+  /* 刀线以上（左上三角） */
+  .cg-half-a{
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    animation: cg-cut-a 620ms cubic-bezier(.2,.9,.2,1) forwards;
+  }
+  /* 刀线以下（右下三角） */
+  .cg-half-b{
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    animation: cg-cut-b 620ms cubic-bezier(.2,.9,.2,1) forwards;
+  }
+  @keyframes cg-cut-a{
+    0%       { transform: translate(0, 0); }
+    22%, 62% { transform: translate(calc(var(--cg-nx, .53) * -6px), calc(var(--cg-ny, .85) * -6px)); }
+    100%     { transform: translate(0, 0); }
+  }
+  @keyframes cg-cut-b{
+    0%       { transform: translate(0, 0); }
+    22%, 62% { transform: translate(calc(var(--cg-nx, .53) * 6px), calc(var(--cg-ny, .85) * 6px)); }
+    100%     { transform: translate(0, 0); }
+  }
+</style>
+<link rel="stylesheet" href="../../_next/static/css/87d5deceb489f5ab.css">
+<style>.markdown-body{--text-size:1rem}</style>
+</head><body class="__variable_44d094 __variable_b8a33c __className_3a0388 __variable_3a0388 __variable_c1e5c9"><!--$!--><template data-dgst="BAILOUT_TO_CLIENT_SIDE_RENDERING"></template><!--/$--><div><div id="transition-element" class="z-100 fixed left-0 top-0 z-50 flex h-screen w-screen flex-col items-center justify-center bg-black"><div id="transition-text" class="font-mono text-3xl font-medium tracking-tight sm:text-5xl lg:text-7xl"><span>%<!-- -->=<!-- -->_<!-- -->}<!-- -->-</span><span class="text-secondary">!<!-- -->]<!-- -->;<!-- -->/</span></div></div><div class="flex h-full min-h-screen flex-col"><nav class="container flex w-full grid-cols-4 items-center justify-between bg-background py-6 font-mono text-xl font-bold sm:py-10 sm:text-2xl lg:grid"><div class="col-span-1"><a href="../../index.html" class="inline-block cursor-pointer"><h1 class="font-medium sm:font-bold"><span>Calmgh06</span><span class="text-secondary">blog</span></h1></a></div><div class="col-span-2 hidden lg:block"><div class="flex flex-row justify-center"><ul class="flex flex-row space-x-6 font-medium tracking-tight text-secondary"><li><a href="../../home/index.html" class="inline-block cursor-pointer transition hover:text-primary text-secondary">Calmgh06</a></li><li><a href="../../blog/index.html" class="inline-block cursor-pointer text-secondary transition hover:text-primary !text-primary">blog</a></li></ul></div></div><div class="col-span-1 hidden justify-end lg:flex"><a href="../../contact/index.html" class="cursor-pointer group flex flex-row items-center justify-center gap-1.5 border-primary tracking-tight">Contact<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right -translate-y-0.5 transition group-hover:translate-x-0.5"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="fixed right-4 top-3 z-20 flex justify-center lg:hidden"><div class="hamburger-react" aria-expanded="false" role="button" style="cursor:pointer;height:48px;position:relative;transition:0.4s cubic-bezier(0, 0, 0, 1);user-select:none;width:48px;outline:none" tabindex="0"><div style="transition:0.2s cubic-bezier(0, 0, 0, 1) 0.2s;transform:none"><div style="background:currentColor;height:2px;left:12px;position:absolute;width:24px;top:19px;transition:0.2s cubic-bezier(0, 0, 0, 1) 0s;transform:none"></div></div><div style="transition:0.2s cubic-bezier(0, 0, 0, 1) 0.2s;transform:none"><div style="background:currentColor;height:2px;left:12px;position:absolute;width:24px;top:28px;transition:0.2s cubic-bezier(0, 0, 0, 1) 0s;transform:none"></div></div></div></div></nav><main class="container flex h-full flex-1 flex-col items-start justify-start overflow-x-hidden pb-10">
+<div class="mt-10 flex w-full flex-col items-center gap-4 sm:gap-16">
+<h1 class="text-left font-display font-normal tracking-tight w-full max-w-screen-md text-4xl leading-[0.9] sm:text-[80px] sm:leading-[0.75] lg:text-[80px] xl:text-[80px]">ESK, or the week I stopped installing forensics software</h1>
+<div class="flex w-full max-w-screen-md flex-row items-center justify-center gap-4 text-base sm:text-xl">
+<p class=" font-semibold">By <span class="inline-block">Calmgh06</span></p>
+<p class="text-zinc-500">December 1, 2026</p>
+</div>
+<div class="markdown-body max-w-full text-base sm:text-lg md:max-w-screen-md">
+<p>Every forensics competition begins the same way for me, and it is never the interesting part. The night before, I am installing somebody else's toolkit. It is tens of gigabytes. The installer trips antivirus halfway through. It wants administrator rights. There is a licence form, and a registration server that is down at 2 a.m. Then the environment check fails because the driver wants a kernel version that is not the one on the analysis laptop, and nobody knows why, and the clock keeps moving.</p>
+<p>By the time the tool actually opens an image, several hours are gone and I have not looked at a single file.</p>
+<p>This year I skipped all of it and wrote my own. The result is ESK: 79 modules, roughly 63,000 lines, plus 36 more modules that I added during the competition itself when a sample needed something the core library did not have.</p>
+<h2 id="heading-what-it-actually-got-me">What it actually got me</h2>
+<p>128 out of 128 on the individual round, 285 out of 291 on the team round.</p>
+<p>I want to be careful with that number, because it proves less than it looks. Six tasks were left unsolved, and all six needed long-chain reasoning across multiple images. We had no online model that day, only a locally LoRA-tuned qwen, and its context window and reasoning depth were not enough to hold three images in mind at once. That is a model limitation, not a library limitation, but it means the score reflects the tooling only partly.</p>
+<p>The honest version: a decent toolkit plus a model that can reason across evidence. I had one of the two that day.</p>
+<h2 id="heading-installing-the-one-dependency">Installing the one dependency</h2>
+<p>There is exactly one required package, <code>libewf-python</code>, and only for <code>.E01</code>. Everything else is optional and loaded lazily.</p>
+<pre><code class="language-bash">pip install -r requirements.txt</code></pre>
+<p><code>libewf-python</code> is also the one that fails most often, so the README lists three fallbacks in order: the prebuilt wheel, then conda, then a source build against <code>libewf-dev</code>. If all three fail, you can still work. Raw images (<code>.dd</code>, <code>.raw</code>, <code>.img</code>, <code>.bin</code>) never touch pyewf at all, and a surprising number of competition images arrive as raw.</p>
+<p>The self-check tells you whether you are ready:</p>
+<pre><code class="language-bash">python examples/00_selftest.py</code></pre>
+<p>Running the per-module self-tests takes about 21 seconds across all 79 modules. That number matters more than it sounds. When you are debugging at 3 a.m., knowing the whole library is healthy in 21 seconds is the difference between trusting your conclusion and doubting it.</p>
+<h2 id="heading-mounting-an-image-and-the-first-trap">Mounting an image, and the first trap</h2>
+<pre><code class="language-python">import sys
+sys.path.insert(0, &quot;path/to/ESK&quot;)
+
+from mkit.image import Image, SubImage
+import mkit.volume as volume
+
+img = Image(&quot;disk.E01&quot;)
+parts = volume._gpt(img, None) or volume.parse(img)
+for p in parts:
+    print(hex(p[&quot;offset&quot;]), p[&quot;size&quot;], p[&quot;type&quot;])
+
+sub = SubImage(img, 0x7500000, 837 * 2**30)</code></pre>
+<p>That <code>or</code> on the third line is doing real work, and it took me an embarrassing amount of time to understand why.</p>
+<p><code>volume.parse()</code> looks correct and returns something. It checks <code>head[450:454] == b&quot;EFI PART&quot;</code> to decide whether a disk is GPT. The GPT signature is not at 450. It is at offset 512. So on every GPT disk, <code>parse()</code> returns the protective MBR and nothing else, with no error, and your partition list is one fake entry covering the whole disk.</p>
+<p>The failure mode is what makes it dangerous. It does not crash. It does not warn. You get a partition table that looks plausible and is completely wrong, and everything downstream inherits the mistake.</p>
+<p><code>volume._gpt()</code> reads offset 512, which is where the header actually is. So the pattern is: try <code>_gpt()</code> first, fall back to <code>parse()</code> only when it returns nothing.</p>
+<h2 id="heading-ntfs-and-why-walk-lies-to-you">NTFS, and why walk() lies to you</h2>
+<pre><code class="language-python">from mkit.ntfs import NTFS
+
+fs = NTFS(sub)
+idx = {e.num: e for e in fs.iter_mft() if e is not None}</code></pre>
+<p>The obvious method is <code>fs.walk()</code>. It returns a directory tree and it looks fine until you count the files and get a number that does not match the image.</p>
+<p>The reason is that NTFS stores two names for most entries: an 8.3 short name and a long name. <code>walk()</code> returns one name per entry, and it tends to pick the short one. Long filenames simply vanish. On a Windows image with any real user data, that means most of the interesting files.</p>
+<p>So I build the full path myself, climbing <code>parent_num</code> from each MFT entry up to the root:</p>
+<pre><code class="language-python">def path_of(num):
+    parts, cur, seen = [], num, set()
+    while cur in idx and cur not in seen:
+        seen.add(cur)
+        e = idx[cur]
+        if e.name:
+            parts.append(e.name)
+        p = e.parent_num
+        if p == cur or p == 5 or p not in idx:
+            break
+        cur = p
+    return &quot;\\&quot; + &quot;\\&quot;.join(reversed(parts))</code></pre>
+<p>The <code>seen</code> set is not paranoia. Corrupted MFT entries occasionally point at themselves or form a cycle, and without a visited set you loop forever on a damaged image, which is exactly the image you care about.</p>
+<p>Once you have an MFT number, reading by number is the fastest path available, orders of magnitude faster than <code>fs.find()</code>:</p>
+<pre><code class="language-python">ent = fs.read_entry(8120)
+data = fs.read_entry_data(ent)
+open(&quot;out.bin&quot;, &quot;wb&quot;).write(data)</code></pre>
+<p>This matters on real evidence. A 931 GiB image scanned with <code>fs.find()</code> will still be running after half an hour. The same search against a prebuilt index finishes between sips of coffee.</p>
+<h2 id="heading-ext4-and-the-two-things-nobody-remembers">ext4, and the two things nobody remembers</h2>
+<pre><code class="language-python">from mkit.ext4 import Ext4
+
+parts = [x for x in volume.parse(img) if x[&quot;type_id&quot;] == 0x83]
+fsx = Ext4(SubImage(img, parts[0][&quot;offset&quot;], parts[0][&quot;size&quot;]))
+
+ino = fsx.lookup(&quot;/etc/passwd&quot;)
+data = fsx.read_data(ino)</code></pre>
+<p>Two details here have cost me real time.</p>
+<p>The first is the partition filter. The instinct is to loop over partitions and mount each one, or to take the last partition. The last partition is usually swap. It has <code>type_id == 0x82</code>, it has no filesystem, and mounting it gives you an empty tree with no error. Filter explicitly on <code>0x83</code>.</p>
+<p>The second is the method name. Reading a file is <code>read_data(ino, size=None, offset=0)</code>, not <code>read_file()</code>. This is not a small thing, because the wrong name raises <code>AttributeError</code>, and code written defensively with a broad <code>except</code> turns that into a silent <code>None</code>. A silent <code>None</code> looks exactly like &quot;the file has no data&quot;. You conclude the evidence is empty, you write that in a report, and it is wrong.</p>
+<p>That pattern, a correct-looking call that fails silently, appears again and again in forensics code. It is the most dangerous class of bug in this domain, because it does not produce a crash you can notice. It produces a conclusion.</p>
+<h2 id="heading-fourteen-more">Fourteen more</h2>
+<p>The README has fifteen of these written up as questions, each one a real mistake that produced a real wrong answer at some point. A sample:</p>
+<ul>
+<li>APFS magic <code>NXSB</code> sits at offset 0x20 inside the partition, not at 0. Reading the first eight bytes gives you <code>obj_phys</code> bytes and you conclude it is encrypted.</li>
+<li>APFS OIDs are virtual object numbers. Multiplying by block size gives garbage until you translate through the container omap B-tree.</li>
+<li>VMDK descriptor reads using <code>read_file()</code> on an 11 GB sparse disk produce <code>MemoryError</code>, which presents as a hung script with no output. You need to read the runlist and fetch only the bytes you want.</li>
+<li>LVM2's <code>&quot;LVM2 001&quot;</code> label lives at 0x18, not 0x08, and <code>offset_xl</code> at 0x14. Every LVM2 parser I have seen get this wrong once.</li>
+<li>GPT partition entries start at LBA2, offset 1024. Reading at offset 512 gets you the header, and every offset is then off by 128 bytes.</li>
+<li><code>format(fs.count_records(), &quot;,&quot;)</code> throws <code>TypeError</code> because it returns a tuple, not an int.</li>
+<li>Volatility 3 output redirected to a file is UTF-16LE. Reading it as UTF-8 gives you a file full of <code>\x00</code> and confusion.</li>
+<li>On Windows consoles, Chinese output is GBK by default. <code>sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding=&quot;utf-8&quot;)</code> fixes it, and PowerShell's <code>&gt;</code> redirection writes UTF-16 files that Python then misreads.</li>
+</ul>
+<p>None of these are format trivia for their own sake. Each one produces a specific wrong conclusion, and each one is documented with the symptom and the fix precisely because the symptom is what you will see first.</p>
+<h2 id="heading-the-parts-i-had-to-add-mid-competition">The parts I had to add mid-competition</h2>
+<p>The core library had real gaps, and <code>ext/</code> is what I wrote to fill them while a sample was open in front of me.</p>
+<p>APFS file-level reading is the biggest one. <code>mkit.macart.Apfs</code> only had <code>info()</code> and <code>volumes()</code>, and <code>volumes()</code> returned zero entries. It could not read a file. So <code>apfs_map.py</code> handles the container omap B-tree translation and <code>apfs_fs.py</code> walks the volume filesystem tree. The B-tree reading is now verified against a real volume: 1,032,191 entries, matching <code>key_count</code> exactly.</p>
+<p>VMDK came in three flavours that behave differently (split sparse, monolithic sparse, and the base-plus-snapshot chain), and each needed its own device wrapper to avoid the memory blow-up. LVM2 needed its own label parser. VHDX needed a dynamic disk reader. RAID5 needed XOR reconstruction for a missing member plus a filesystem mount on the rebuilt image.</p>
+<p>The RAID5 code only implements <code>left-symmetric</code> layout. Other layouts are not covered, and I would rather say that than have someone trust it on a layout it does not understand.</p>
+<h2 id="heading-what-it-cannot-do">What it cannot do</h2>
+<p>This list matters more than the feature list.</p>
+<p>No APFS snapshots. No FileVault. No BitLocker, no VeraCrypt, no FileVault 2, even though there are modules that parse their headers. LUKS is header-only: I parse the algorithm, the key slots, and the PBKDF2 iteration count, but I do not derive keys, and the <code>af_merge</code> branch-merging path has never been validated against a real volume, so it is not in the release.</p>
+<p>No HFS+, no Btrfs, no XFS, no exFAT. FAT32 is implemented but was only regression-tested against synthetic FAT16, which is not the same thing. Memory images are out of scope entirely; use Volatility 3.</p>
+<p>The deeper limitation is philosophical. This package handles the filesystem layer and the disk container layer. It does not try to be an analysis platform, it has no GUI, it produces no report templates, and it does nothing about chain of custody. If you need court-admissible process, this is one component of a workflow that you still have to build.</p>
+<h2 id="heading-when-to-use-it-and-when-not-to">When to use it, and when not to</h2>
+<p>If you are doing a competition, a first-pass triage of real evidence, or an automated extraction you need to script against fifty images in a row, this is faster than the commercial kits because it has no installation and no licence.</p>
+<p>If you need a GUI, a defensible process document, or support for one of the formats listed as missing above, use the commercial tools. They are better at those things, and pretending otherwise would waste your time.</p>
+<p>The repository is at &lt;https://github.com/Calmgh/ESK&gt;. Sample images are not distributed with it; bring your own.</p>
+</div>
+<p class="mt-16"><a href="../../blog/index.html" class="text-secondary underline transition hover:text-primary">back to posts</a></p>
+</div>
+</main><footer class="mt-20 flex w-full flex-col items-center justify-center"><div class="container relative flex w-full items-center justify-center"><div class=""><div class="group flex w-fit flex-row items-center justify-between gap-4 overflow-x-hidden rounded-2xl border border-gray-600 bg-tertiary py-2 pl-5 pr-2 font-mono shadow-lg shadow-zinc-600/10 transition-all hover:shadow-sm"><div class="flex flex-row items-center gap-2" style="opacity:1;transform:none"><div class="flex w-full flex-row items-center gap-2 text-base sm:text-2xl"><h2 class="font-normal">contact@me:~$</h2><input class="w-full max-w-xl border-none bg-transparent shadow-transparent !outline-none transition-all focus-visible:!shadow-none focus-visible:outline-none sm:w-auto" type="email" placeholder="me@example.com"></div><div class="aspect-square rounded-xl border border-zinc-500 p-2 transition sm:p-3 bg-zinc-700/40"><div class="flex flex-row items-center gap-2" style="opacity:0;transform:scale(0.8) translateZ(0)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal h-4 w-4 sm:h-6 sm:w-6"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" x2="20" y1="19" y2="19"></line></svg></div></div></div></div></div></div><div class=" py-16"><p class="text-2xl text-white">Calmgh06 © <!-- -->2026</p></div></footer></div></div>
+<div id="cg-slash" aria-hidden="true"><span class="cg-blade"></span><span class="cg-blade ghost g1"></span><span class="cg-blade ghost g2"></span><span class="cg-impact"></span></div><div id="cg-flash" aria-hidden="true"></div>
+<script id="cg-intro-scramble">
+(function () {
+  var box = document.getElementById("transition-text");
+  if (!box) return;
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  } catch (e) {}
+  var spans = box.querySelectorAll("span");
+  var targets = spans.length >= 2 ? ["Calmgh06", "blog"] : ["Calmgh06blog"];
+  var glyphs = "!#$%&()*+,-./:;<=>?@[]^_{|}~";
+  var T0 = performance.now(), FRAME = 70, LOCK = 290, last = -1e9;
+  function rnd(n) {
+    var s = "", i;
+    for (i = 0; i < n; i++) s += glyphs[(Math.random() * glyphs.length) | 0];
+    return s;
+  }
+  function render(p) {
+    for (var k = 0; k < targets.length; k++) {
+      if (!spans[k]) continue;
+      var tgt = targets[k], locked = Math.floor(p * tgt.length);
+      spans[k].textContent = tgt.slice(0, locked) + rnd(Math.max(0, tgt.length - locked));
+    }
+  }
+  function tick(now) {
+    var dt = now - T0;
+    if (dt >= LOCK) {
+      for (var k = 0; k < targets.length; k++) if (spans[k]) spans[k].textContent = targets[k];
+      return;
+    }
+    if (now - last >= FRAME) { last = now; render(dt / LOCK); }
+    requestAnimationFrame(tick);
+  }
+  render(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+<script id="cg-slash-boot">
+(function () {
+  var root = document.getElementById("cg-slash");
+  if (!root) return;
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { root.remove(); return; }
+  } catch (e) {}
+  var w = innerWidth, h = innerHeight;
+  // 左下角 → 右上角 的精确对角角度与长度
+  var ang = -Math.atan2(h, w) * 180 / Math.PI;
+  var len = Math.hypot(w, h) * 1.15;
+  root.style.setProperty("--cg-ang", ang.toFixed(3) + "deg");
+  root.style.setProperty("--cg-len", len.toFixed(1) + "px");
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < 26; i++) {
+    var s = document.createElement("i");
+    s.className = "cg-speed";
+    s.style.left = (Math.random() * 100).toFixed(2) + "%";
+    s.style.top = (Math.random() * 100).toFixed(2) + "%";
+    s.style.width = (40 + Math.random() * 230).toFixed(0) + "px";
+    s.style.animationDelay = (1262 + Math.random() * 170).toFixed(0) + "ms";
+    s.style.animationDuration = (300 + Math.random() * 260).toFixed(0) + "ms";
+    frag.appendChild(s);
+  }
+  root.appendChild(frag);
+
+  // ---- 切开：沿刀线把画面分成两个三角，法线方向张开 6px 再合上 ----
+  var diag = Math.hypot(w, h);
+  document.documentElement.style.setProperty("--cg-nx", (h / diag).toFixed(4));
+  document.documentElement.style.setProperty("--cg-ny", (w / diag).toFixed(4));
+  document.documentElement.style.setProperty("--cg-ang2", ang.toFixed(3) + "deg");
+  document.documentElement.style.setProperty("--cg-len2", len.toFixed(1) + "px");
+
+  setTimeout(function () {
+    var src = document.querySelector("body > div");
+    if (!src || src.id === "cg-cut") return;
+    if (src.outerHTML.length > 520000) return;   // 太重就放弃，保性能
+
+    var host = document.createElement("div");
+    host.id = "cg-cut";
+    host.setAttribute("aria-hidden", "true");
+
+    var copy = src.cloneNode(true);
+    var te = copy.querySelector("#transition-element");
+    if (te && te.parentNode) te.parentNode.removeChild(te);
+    Array.prototype.forEach.call(copy.querySelectorAll("script"), function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
+    Array.prototype.forEach.call(copy.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+    Array.prototype.forEach.call(copy.querySelectorAll("input,textarea,button,a"), function (n) {
+      n.setAttribute("tabindex", "-1");
+    });
+    copy.classList.add("cg-half-a");
+
+    var seam = document.createElement("span");
+    seam.className = "cg-seam";
+
+    host.appendChild(copy);
+    host.appendChild(seam);
+    document.body.appendChild(host);
+    src.classList.add("cg-half-b");
+
+    setTimeout(function () {
+      src.classList.remove("cg-half-b");
+      if (host.parentNode) host.parentNode.removeChild(host);
+    }, 680);
+  }, 1252);
+})();
+</script></body></html>
